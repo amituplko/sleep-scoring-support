@@ -72,9 +72,13 @@ a {
 }
 
 .brand-logo {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
+    max-width: 52px;
+    max-height: 52px;
     object-fit: contain;
+    display: block;
+    flex-shrink: 0;
     border-radius: 12px;
 }
 
@@ -663,3 +667,111 @@ h3 {
         padding: 28px;
     }
 }
+
+/* Secure enquiry form additions */
+.privacy-note {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border: 1px solid #cfe7ff;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #f4faff, #ffffff);
+    color: var(--muted);
+    box-shadow: 0 12px 24px rgba(16, 32, 51, 0.05);
+}
+
+.privacy-note strong {
+    color: var(--primary-dark);
+}
+
+.form-field {
+    display: grid;
+    gap: 8px;
+}
+
+.field-error {
+    min-height: 18px;
+    color: #b42318;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.field-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.char-counter {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.contact-form input.is-invalid,
+.contact-form select.is-invalid,
+.contact-form textarea.is-invalid {
+    border-color: #f04438;
+    background: #fffafa;
+    box-shadow: 0 0 0 4px rgba(240, 68, 56, 0.08);
+}
+
+.contact-form input.is-valid,
+.contact-form select.is-valid,
+.contact-form textarea.is-valid {
+    border-color: #12b76a;
+    background: #fbfffd;
+    box-shadow: 0 0 0 4px rgba(18, 183, 106, 0.08);
+}
+
+.form-note {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--primary-soft);
+    border: 1px solid #cfe7ff;
+}
+
+.form-note.is-success {
+    color: #067647;
+    background: #ecfdf3;
+    border-color: #abefc6;
+}
+
+.form-note.is-error {
+    color: #b42318;
+    background: #fffbfa;
+    border-color: #fecdca;
+}
+
+.form-note.is-info {
+    color: var(--muted);
+    background: var(--primary-soft);
+    border-color: #cfe7ff;
+}
+
+.whatsapp-btn {
+    margin-top: -4px;
+}
+
+.honeypot-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+@media (max-width: 760px) {
+    .field-footer {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .privacy-note {
+        padding: 16px;
+    }
+}
+

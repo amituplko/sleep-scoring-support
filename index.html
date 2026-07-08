@@ -213,37 +213,69 @@
                         <li>LinkedIn: <a href="https://www.linkedin.com/in/amit-kumar-sleep-scoring/" target="_blank" rel="noopener">https://www.linkedin.com/in/amit-kumar-sleep-scoring/</a></li>
                         <li>Available for: sleep labs, HSAT providers, and scoring companies</li>
                     </ul>
+
+                    <div class="privacy-note">
+                        <strong>Privacy note:</strong>
+                        Please do not include patient-identifiable information in this form. For pilot requests, de-identified sample studies are preferred. This form does not upload patient files; we will reply with the pilot workflow and secure sharing instructions.
+                    </div>
                 </div>
 
-                <form class="contact-form reveal delay-1" id="contactForm">
-                    <label>
-                        Name
-                        <input type="text" name="name" placeholder="Your name" required />
-                    </label>
-                    <label>
-                        Clinic / Lab Name
-                        <input type="text" name="company" placeholder="Clinic or company name" required />
-                    </label>
-                    <label>
-                        Email
-                        <input type="email" name="email" placeholder="name@example.com" required />
-                    </label>
-                    <label>
-                        Study Type
-                        <select name="studyType" required>
+                <form class="contact-form reveal delay-1" id="contactForm" novalidate>
+                    <div class="form-field">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" maxlength="80" autocomplete="name" aria-describedby="nameError" required />
+                        <span class="field-error" id="nameError" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="company">Clinic / Lab Name</label>
+                        <input type="text" id="company" name="company" placeholder="Clinic or company name" maxlength="120" autocomplete="organization" aria-describedby="companyError" required />
+                        <span class="field-error" id="companyError" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" maxlength="120" autocomplete="email" aria-describedby="emailError" required />
+                        <span class="field-error" id="emailError" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="studyType">Study Type</label>
+                        <select id="studyType" name="studyType" aria-describedby="studyTypeError" required>
                             <option value="">Select study type</option>
-                            <option>PSG</option>
-                            <option>HSAT</option>
-                            <option>Both PSG & HSAT</option>
-                            <option>Not sure</option>
+                            <option value="PSG">PSG</option>
+                            <option value="HSAT">HSAT</option>
+                            <option value="Both PSG & HSAT">Both PSG & HSAT</option>
+                            <option value="Not sure">Not sure</option>
                         </select>
-                    </label>
-                    <label>
-                        Message
-                        <textarea name="message" rows="5" placeholder="Tell us about your scoring/backlog requirement"></textarea>
-                    </label>
-                    <button type="submit" class="btn btn-primary full-width">Prepare Email</button>
-                    <p class="form-note" id="formNote">This form opens a prepared Gmail draft with your enquiry details.</p>
+                        <span class="field-error" id="studyTypeError" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell us about your scoring/backlog requirement" maxlength="1000" aria-describedby="messageError messageCounter" required></textarea>
+                        <div class="field-footer">
+                            <span class="field-error" id="messageError" aria-live="polite"></span>
+                            <span class="char-counter" id="messageCounter">0/1000</span>
+                        </div>
+                    </div>
+
+                    <div class="honeypot-field" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+                    </div>
+
+                    <!-- Future Turnstile placeholder:
+                    <div class="cf-turnstile" data-sitekey="YOUR_SITE_KEY"></div>
+                    Turnstile token must be verified server-side using Firebase Cloud Functions before trusting it.
+                    -->
+
+                    <button type="submit" class="btn btn-primary full-width">Prepare Secure Enquiry</button>
+                    <button type="button" class="btn btn-secondary full-width whatsapp-btn" id="whatsappButton">Send on WhatsApp</button>
+
+                    <p class="form-note" id="formNote" aria-live="polite">
+                        This form opens a prepared Gmail draft with your enquiry details.
+                    </p>
                 </form>
             </div>
         </section>
