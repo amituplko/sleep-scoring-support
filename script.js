@@ -42,18 +42,37 @@ if (contactForm) {
         event.preventDefault();
 
         const formData = new FormData(contactForm);
-        const name = formData.get('name');
-        const company = formData.get('company');
-        const email = formData.get('email');
-        const studyType = formData.get('studyType');
+        const name = formData.get('name') || '';
+        const company = formData.get('company') || '';
+        const email = formData.get('email') || '';
+        const studyType = formData.get('studyType') || '';
         const message = formData.get('message') || 'I would like to request a free de-identified pilot study review.';
 
         const subject = encodeURIComponent('Free De-identified Pilot Study Request');
         const body = encodeURIComponent(
-            `Hello,\n\nI would like to request a free de-identified pilot study review.\n\nName: ${name}\nClinic/Lab: ${company}\nEmail: ${email}\nStudy Type: ${studyType}\n\nMessage:\n${message}\n\nRegards,\n${name}`
+`Hello,
+
+I would like to request a free de-identified pilot study review.
+
+Name: ${name}
+Clinic/Lab: ${company}
+Email: ${email}
+Study Type: ${studyType}
+
+Message:
+${message}
+
+Regards,
+${name}`
         );
 
-        // Replace this email address with your real business email before deploying.
-        window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=sleepscoringsupport@gmail.com&su=${subject}&body=${body}`;
+
+        window.open(gmailUrl, '_blank');
+
+        const formNote = document.getElementById('formNote');
+        if (formNote) {
+            formNote.textContent = 'Gmail draft prepared successfully. If Gmail did not open, please allow pop-ups for this site.';
+        }
     });
 }

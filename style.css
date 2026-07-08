@@ -71,15 +71,11 @@ a {
     letter-spacing: -0.02em;
 }
 
-.brand-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    display: inline-grid;
-    place-items: center;
-    color: #fff;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    box-shadow: 0 12px 24px rgba(11, 92, 171, 0.22);
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 12px;
 }
 
 .nav-links {
